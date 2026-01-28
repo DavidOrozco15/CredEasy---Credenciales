@@ -1,0 +1,48 @@
+{
+  "name": "credeasy",
+  "displayName": "CredEasy",
+  "publisher": "Dyonix",
+  "description": "Interfaz visual para configurar Git rápidamente",
+  "version": "1.0.1",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dyonix/credeasy"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:credeasy.setup",
+    "onCommand:credeasy.clear"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "credeasy.setup",
+        "title": "Credeasy: Abrir Login de Git",
+        "icon": "$(key)"
+      },
+      {
+        "command": "credeasy.clear",
+        "title": "Credeasy: Eliminar Configuración",
+        "icon": "$(trash)"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/node": "22.x",
+    "esbuild": "^0.27.2",
+    "typescript": "^5.9.3"
+  }
+}
